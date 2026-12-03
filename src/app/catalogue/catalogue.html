@@ -10,7 +10,7 @@
   </select>
   <div class="product-grid">
     @for (product of filteredProducts(); track product.id) {
-      <app-product-card [product]="product" (added)="addToCart($event)" />
+      <app-product-card [product]="product" (added)="cart.add($event)" />
     } @empty {
       <p>No products in this category.</p>
     }
@@ -20,18 +20,18 @@
 <section aria-labelledby="cart-heading">
   <h2 id="cart-heading">My cart</h2>
   <div aria-live="polite">
-    <p>{{ cartCount() }} item(s) · Total {{ total() | number:'1.2-2' }} DH</p>
-    @if (cartCount() === 0) {
+    <p>{{ cart.count() }} item(s) · Total {{ cart.total() | number:'1.2-2' }} DH</p>
+    @if (cart.count() === 0) {
       <p>Your cart is empty.</p>
     } @else {
       <ul>
-        @for (product of cart(); track $index) {
+        @for (product of cart.items(); track $index) {
           <li>{{ product.name }} · {{ product.price | number:'1.2-2' }} DH</li>
         }
       </ul>
     }
   </div>
-  <button type="button" (click)="clearCart()" [disabled]="cartCount() === 0">
+  <button type="button" (click)="cart.clear()" [disabled]="cart.count() === 0">
     Clear cart
   </button>
 </section>

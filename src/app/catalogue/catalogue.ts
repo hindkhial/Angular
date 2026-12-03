@@ -1,5 +1,6 @@
 import { DecimalPipe } from '@angular/common';
-import { Component, computed, signal } from '@angular/core';
+import { Component, computed, inject, signal } from '@angular/core';
+import { CartService } from '../services/cart.service';
 import { Product } from '../product.model';
 import { ProductCard } from '../product-card/product-card';
 
@@ -20,15 +21,5 @@ export class Catalogue {
   filteredProducts = computed(() => this.products().filter(product =>
     this.selectedCategory() === 'All' || product.category === this.selectedCategory()
   ));
-  cart = signal<Product[]>([]);
-  cartCount = computed(() => this.cart().length);
-  total = computed(() => this.cart().reduce((sum, product) => sum + product.price, 0));
-
-  addToCart(product: Product): void {
-    this.cart.update(items => [...items, product]);
-  }
-
-  clearCart(): void {
-    this.cart.set([]);
-  }
+  readonly cart = inject(CartService);
 }
