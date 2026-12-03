@@ -1,16 +1,11 @@
 import { Component } from '@angular/core';
-import { TaskList } from './task-list/task-list';
+import { Catalogue } from './catalogue/catalogue';
 
 @Component({
   selector: 'app-root',
-  imports: [TaskList],
+  imports: [Catalogue],
   templateUrl: './header.html',
 })
 export class Header {
-  title = 'TaskFlow';
-  canDelete = false;
-
-  rename(): void {
-    this.title = 'Mes tâches';
-  }
+  title = 'Pink Market';
 }

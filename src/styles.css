@@ -1,7 +1,7 @@
 :root {
   font-family: Inter, system-ui, sans-serif;
-  color: #201630;
-  background: #f3edf9;
+  color: #45192f;
+  background: #fff0f6;
 }
 
 body {
@@ -14,15 +14,15 @@ body {
 }
 
 app-root {
-  width: min(100%, 28rem);
+  width: min(100%, 60rem);
 }
 
 main {
   padding: clamp(1.5rem, 7vw, 3.5rem);
-  border: 1px solid #e3d7ee;
+  border: 1px solid #f4c6d9;
   border-radius: 1.25rem;
   background: #fff;
-  box-shadow: 0 1rem 3rem #43206c18;
+  box-shadow: 0 1rem 3rem #9d174d18;
 }
 
 h1 {
@@ -35,18 +35,119 @@ button {
   border: 0;
   border-radius: 0.6rem;
   padding: 0.75rem 1.1rem;
-  background: #7025b6;
+  background: #be185d;
   color: #fff;
   font: inherit;
   font-weight: 600;
   cursor: pointer;
 }
 
-button:hover {
-  background: #59198f;
+button:hover:not(:disabled) {
+  background: #9d174d;
 }
 
 button:focus-visible {
-  outline: 3px solid #7025b6;
+  outline: 3px solid #be185d;
   outline-offset: 4px;
+}
+
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+section {
+  margin-top: 2rem;
+}
+
+form {
+  display: grid;
+  gap: 0.75rem;
+  margin-top: 1.5rem;
+}
+
+label {
+  font-weight: 600;
+}
+
+input {
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  padding: 0.8rem 1rem;
+  border: 1px solid #d988ac;
+  border-radius: 0.6rem;
+  background: #fff7fb;
+  color: inherit;
+  font: inherit;
+}
+
+input:focus-visible {
+  outline: 3px solid #be185d;
+  outline-offset: 3px;
+}
+
+button:disabled {
+  background: #f3d3e1;
+  color: #754258;
+  cursor: not-allowed;
+}
+
+li {
+  margin-block: 0.5rem;
+  overflow-wrap: anywhere;
+}
+
+
+select {
+  display: block;
+  width: 100%;
+  margin-block: 0.75rem 1.25rem;
+  padding: 0.75rem;
+  border: 1px solid #d988ac;
+  border-radius: 0.6rem;
+  background: #fff7fb;
+  color: inherit;
+  font: inherit;
+}
+
+select:focus-visible {
+  outline: 3px solid #be185d;
+  outline-offset: 3px;
+}
+
+.product-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+  gap: 1rem;
+}
+
+app-product-card {
+  display: flex;
+}
+
+.product-card {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: 1.25rem;
+  border: 1px solid #f4c6d9;
+  border-radius: 1rem;
+  background: #fff7fb;
+}
+
+.product-card h3 {
+  margin-top: 0;
+}
+
+.product-card button {
+  margin-top: auto;
+}
+
+.price {
+  font-weight: 700;
+  color: #be185d;
 }

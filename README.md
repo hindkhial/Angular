@@ -1,10 +1,10 @@
-# Angular class exercises
+# Pink Market
 
-TaskFlow exercises completed during Angular classes.
+Angular class project adapted from TaskFlow to a product catalogue.
 
-## Run the project
+## Run
 
-Use Node.js 24.22 or a newer release in the Node.js 24 series.
+Use Node.js 24.22 or a newer Node.js 24 release.
 
 ```bash
 npm ci
@@ -13,26 +13,24 @@ npm start
 
 Open http://localhost:4200. Compile with `npm run build`.
 
+## Components and data flow
+
+- Header is the root component and displays Catalogue.
+- Catalogue owns the product and cart signals. Computed signals derive categories, filtered products, cart count and total.
+- ProductCard receives a Product through input.required and emits it through output when its button is clicked.
+- The parent binds [product] and listens for (added), then updates the cart immutably.
+- Repeated cart entries are allowed and tracked by position. Catalogue entries use unique product IDs.
+- Category selection filters the catalogue. Vider le panier clears the cart with set([]).
+
+The category filter, sample product names and cart summary adapt the classroom catalogue example to this project.
+
 ## Class progress
 
-| Session | Topics | Main files |
-| --- | --- | --- |
-| November 14, 2026 | Interpolation, property and event binding, three tasks, empty state, uppercase and date pipes | `src/app/header.ts`, `src/app/header.html`, `src/app/task-list/` |
-| November 20, 2026 | Component composition and custom titleColor pipe | `src/app/task-list/`, `src/app/pipes/title-color-pipe.ts` |
+- November 14 and 20 — templates, task lists, pipes and component composition.
+- November 21 — signals, computed values and input for task creation.
+- December 3 — product catalogue, categories, required inputs and output events.
 
-The first Git commit records the accumulated work through November 20. Git tracking started afterward.
-
-## Behavior
-
-- Renommer changes TaskFlow to Mes tâches.
-- Supprimer demonstrates disabled property binding.
-- TaskList displays three sample tasks with uppercase titles and formatted dates.
-- titleColor returns red for titles longer than 10 characters and green otherwise.
-- Vider la liste clears the tasks and displays the empty-state message.
-
-## Save each future class session
-
-Review your changes, commit them with the session date and topic, then push.
+## Save a session
 
 ```bash
 git status
